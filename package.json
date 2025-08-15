@@ -1,0 +1,36 @@
+{
+  "name": "serverless-on-aws",
+  "description": "A TypeScript project for serverless development on AWS",
+  "version": "1.0.0",
+  "author": "Shuo Feng",
+  "license": "MIT",
+  "private": false,
+  "scripts": {
+    "clean": "(rm -rf ./lib || true) && (rm -rf ./cdk.out || true) && (rm -rf ./yarn-error.log || true)",
+    "clean:hard": "yarn run clean && (rm -rf ./node_modules || true) && (rm -rf cdk.context.json || true)",
+    "deploy": "cdk deploy --require-approval never",
+    "deploy-sync-serverless:staging": "cross-env NODE_ENV=staging yarn deploy --app 'ts-node bin/sync-serverless.ts'",
+    "deploy-sync-serverless:prod": "cross-env NODE_ENV=prod yarn deploy --app 'ts-node bin/sync-serverless.ts'",
+    "deploy-async-serverless:staging": "cross-env NODE_ENV=staging yarn deploy --app 'ts-node bin/async-serverless.ts'",
+    "deploy-async-serverless:prod": "cross-env NODE_ENV=prod yarn deploy --app 'ts-node bin/async-serverless.ts'"
+  },
+  "keywords": [
+    "typescript",
+    "aws",
+    "serverless",
+    "deployment"
+  ],
+  "dependencies": {
+    "aws-cdk-lib": "^2.196.0",
+    "constructs": "^10.4.2",
+    "dotenv": "^16.5.0",
+    "path": "^0.12.7"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.19",
+    "cross-env": "^7.0.3",
+    "ts-node": "^10.9.2",
+    "ts-node-dev": "^2.0.0",
+    "typescript": "^5.8.3"
+  }
+}
